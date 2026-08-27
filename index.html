@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+  <html lang="de">
+  <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Umsatz-Dashboard (Test)</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+  <style>
+    :root{
+      --bg: #0F1418;
+    --panel: #171F26;
+    --panel-border: #232D36;
+    --ink: #EDF1F4;
+          --muted: #8FA1AD;
+    --accent: #4FD1C5;
+    --accent-2: #F2A65A;
+          --up: #4FD1C5;
+    --down: #E8724C;
+      }
+  *{ box-sizing: border-box; }
+  html,body{ height:100%; }
+  body{
+        margin:0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    padding: 32px;
+}
+  .wrap{ max-width: 960px; margin: 0 auto; }
+  header{
+        display:flex;
+    justify-content:space-between;
+    align-items: flex-end;
+    margin-bottom: 28px;
+    border-bottom: 1px solid var(--panel-border);
+    padding-bottom: 20px;
+}
+  h1{
+        font-size: 22px;
+    font-weight: 600;
+    margin: 0 0 4px 0;
+    letter-spacing: 0.2px;
+}
+  .sub{ color: var(--muted); font-size: 13px; }
+  .badge{
+        font-size: 11px;
+    color: var(--accent-2);
+    border: 1px solid var(--accent-2);
+    border-radius: 999px;
+    padding: 3px 10px;
+    letter-spacing: 0.5px;
+}
+  .cards{
+        display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .card{
+        background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: 10px;
+    padding: 18px 20px;
+  }
+  .card .label{ color: var(--muted); font-size: 12px; margin-bottom: 8px; }
+  .card .value{ font-size: 26px; font-weight: 600; }
+  .card .delta{ font-size: 12px; margin-top: 6px; }
+  .delta.up{ color: var(--up); }
+  .delta.down{ color: var(--down); }
+  .panel{
+        background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: 10px;
+    padding: 20px;
+  }
+  .panel h2{ font-size: 14px; font-weight: 600; margin: 0 0 16px 0; color: var(--muted); font-weight: 500; }
+  canvas{ max-height: 280px; }
+  footer{
+        margin-top: 20px;
+    color: var(--muted);
+    font-size: 11px;
+    text-align: center;
+}
+  @media (max-width: 640px){
+    .cards{ grid-template-columns: 1fr; }
+}
+</style>
+  </head>
+  <body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Umsatz-Dashboard</h1>
+        <div class="sub">Platzhalterdaten &middot; zum Testen der Teams-Einbindung</div>
+      </div>
+      <div class="badge">TESTVERSION</div>
+    </header>
+
+    <div class="cards">
+      <div class="card">
+        <div class="label">Umsatz (YTD)</div>
+        <div class="value">142.500 &euro;</div>
+        <div class="delta up">&#9650; 8,2 % vs. Vorjahr</div>
+      </div>
+      <div class="card">
+        <div class="label">Bester Monat</div>
+        <div class="value">Mai</div>
+        <div class="delta up">27.900 &euro;</div>
+      </div>
+      <div class="card">
+        <div class="label">Trend</div>
+        <div class="value">steigend</div>
+        <div class="delta down">&#9660; leichter Dip im April</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>MONATSUMSATZ (PLATZHALTER)</h2>
+      <canvas id="revenueChart"></canvas>
+    </div>
+
+    <footer>Dieses Dashboard nutzt Beispieldaten. Sobald die Einbindung in Teams funktioniert, ersetzen wir die Zahlen durch echte Werte.</footer>
+</div>
+
+<script>
+    const ctx = document.getElementById('revenueChart').getContext('2d');
+  new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun'],
+                  datasets: [{
+                    label: 'Umsatz in €',
+                    data: [18200, 21100, 19800, 17400, 27900, 24600],
+                    backgroundColor: '#4FD1C5',
+                    borderRadius: 4,
+                    maxBarThickness: 42
+            }]
+},
+        options: {
+      responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { display: false } },
+      scales: {
+        x: { grid: { display: false }, ticks: { color: '#8FA1AD' } },
+        y: { grid: { color: '#232D36' }, ticks: { color: '#8FA1AD' } }
+      }
+  }
+});
+</script>
+  </body>
+  </html>
+  
